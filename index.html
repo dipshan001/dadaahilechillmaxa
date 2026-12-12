@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vantage — Executive Network, Reels & Offline Arcade</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Left Navigation Rail -->
+  <aside class="left-rail">
+    <div>
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <span class="brand-text">Vantage</span>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-btn" data-view="explore">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span class="nav-label">Explore</span>
+        </button>
+        <button class="nav-btn" data-view="reels">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>
+          <span class="nav-label">Reels</span>
+        </button>
+        <button class="nav-btn" data-view="news">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+          <span class="nav-label">News</span>
+        </button>
+        <button class="nav-btn" data-view="messages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span class="nav-label">Messages</span>
+          <span class="nav-badge" id="msgBadge">2</span>
+        </button>
+        <button class="nav-btn" data-view="arcade">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+          <span class="nav-label">Offline Games</span>
+        </button>
+        <button class="nav-btn" data-view="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 6.5-4 8-4s6.5 0 8 4"/></svg>
+          <span class="nav-label">Profile</span>
+        </button>
+      </nav>
+
+      <button class="create-cta" id="openStudioBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Create</span>
+      </button>
+    </div>
+
+    <div class="rail-footer">
+      <button class="control-row" id="themeToggleSide">
+        <span class="rail-footer-label" id="themeLabel">Dark Mode</span>
+        <span id="themeIcon">🌙</span>
+      </button>
+      <button class="control-row" id="offlineToggleSide">
+        <span><i class="status-dot" id="netDot"></i><span class="rail-footer-label" id="netLabel">Online</span></span>
+        <div class="switch" id="offlineSwitch"></div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Stage -->
+  <main class="main-stage">
+    <header class="top-utility">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="globalSearch" placeholder="Search briefings, reels, people..." />
+      </div>
+      <div class="utility-actions">
+        <button class="icon-pill" id="openStudioTop">+ Create</button>
+        <button class="icon-pill" id="themeToggleTop">☀️ / 🌙</button>
+        <button class="icon-pill" id="offlineToggleTop">⚡ <span id="topNetText">Online</span></button>
+      </div>
+    </header>
+
+    <div class="offline-banner" id="offlineBanner">
+      <span>✈️ Offline Mode Active — Outgoing messages are queued locally & Offline Games are unlocked.</span>
+      <button class="pill-btn" data-view="arcade">Play Offline Games</button>
+    </div>
+
+    <!-- HOME VIEW -->
+    <section class="view-section active" id="view-home">
+      <div class="stories-wrap" id="storiesRail"></div>
+      <div class="feed-column" id="homeFeed"></div>
+    </section>
+
+    <!-- EXPLORE VIEW -->
+    <section class="view-section" id="view-explore">
+      <div class="filter-pills" id="exploreFilters"></div>
+      <div class="explore-grid" id="exploreGrid"></div>
+    </section>
+
+    <!-- REELS THEATER VIEW -->
+    <section class="view-section" id="view-reels">
+      <div class="reels-theater">
+        <div class="reels-snap-container" id="reelsContainer"></div>
+        <div class="reel-discussion-panel" id="reelDiscussionPanel">
+          <div class="panel-header">
+            <span id="reelPanelTitle">Reel Discussion</span>
+            <button id="closeMobileReelComments" style="font-size:18px;">✕</button>
+          </div>
+          <div class="panel-body" id="reelCommentsList"></div>
+          <form class="panel-footer" id="reelCommentForm">
+            <input type="text" id="reelCommentInput" placeholder="Add a professional insight..." required />
+            <button type="submit">Post</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS VIEW -->
+    <section class="view-section" id="view-news">
+      <div class="news-container">
+        <div class="news-hero" id="newsHero">
+          <span class="tag-chip" style="background:rgba(59,130,246,0.25);color:#93c5fd;">LEAD BRIEFING</span>
+          <h2 style="font-size:22px;margin:10px 0 8px;">Global Sovereign AI Infrastructure Spend Surpasses $340B</h2>
+          <p style="font-size:14px;opacity:0.85;">Enterprise compute alliances shift toward regional energy-backed data hubs across Asia and Europe.</p>
+        </div>
+        <h3 style="font-size:16px;margin-bottom:12px;">Today's News & Market Pulse</h3>
+        <div id="newsList"></div>
+      </div>
+    </section>
+
+    <!-- MESSAGES VIEW -->
+    <section class="view-section" id="view-messages">
+      <div class="messenger-grid">
+        <div class="chat-list-pane">
+          <div class="panel-header">Direct & War Rooms</div>
+          <div id="chatThreads"></div>
+        </div>
+        <div class="chat-window">
+          <div class="panel-header" id="activeChatHeader">Select a conversation</div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <div class="quick-replies" id="quickReplies">
+            <button class="quick-chip" data-qr="Looks solid — let's ship it.">Looks solid — let's ship it.</button>
+            <button class="quick-chip" data-qr="In transit right now, syncing offline notes.">In transit, syncing offline notes.</button>
+            <button class="quick-chip" data-qr="Can we review the Q4 numbers at 3 PM?">Review Q4 numbers at 3 PM?</button>
+          </div>
+          <form class="panel-footer" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Write a message (auto-queues when offline)..." required />
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFLINE ARCADE VIEW -->
+    <section class="view-section" id="view-arcade">
+      <div class="arcade-wrap">
+        <div class="game-cards">
+          <button class="game-select-card active" data-game="snake">
+            <div style="font-size:24px;">🐍</div>
+            <div style="font-weight:700;margin-top:6px;">Snake Pro</div>
+            <div style="font-size:12px;color:var(--text-muted);">Best: <span id="best-snake">0</span></div>
+          </button>
+          <button class="game-select-card" data-game="football">
+            <div style="font-size:24px;">⚽</div>
+            <div style="font-weight:700;margin-top:6px;">Football Shootout</div>
+            <div style="font-size:12px;color:var(--text-muted);">Best: <span id="best-football">0</span></div>
+          </button>
+          <button class="game-select-card" data-game="range">
+            <div style="font-size:24px;">🎯</div>
+            <div style="font-weight:700;margin-top:6px;">Bullseye Gun Range</div>
+            <div style="font-size:12px;color:var(--text-muted);">Best: <span id="best-range">0</span></div>
+          </button>
+        </div>
+
+        <div class="arcade-stage">
+          <div class="arcade-hud">
+            <strong id="arcadeTitle">Snake Pro</strong>
+            <span id="arcadeScoreHud" style="font-weight:700;color:var(--emerald);">Score: 0</span>
+            <div style="display:flex;gap:8px;">
+              <button class="pill-btn" id="arcadeModeBtn">Speed: Cruise</button>
+              <button class="pill-btn active" id="arcadeRestartBtn">Restart</button>
+            </div>
+          </div>
+          <canvas id="gameCanvas" width="480" height="360"></canvas>
+          <div class="dpad-controls" id="arcadeControls"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE VIEW -->
+    <section class="view-section" id="view-profile">
+      <div class="profile-card">
+        <div class="profile-banner"></div>
+        <div class="profile-info">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+            <div class="profile-avatar-lg" id="profAvatar">AV</div>
+            <button class="pill-btn" id="editProfileBtn">Edit Profile</button>
+          </div>
+          <h2 id="profName" style="font-size:20px;">Aarav Verma</h2>
+          <div id="profRole" style="font-size:14px;color:var(--text-muted);">Managing Partner · Vantage Capital</div>
+          <p id="profBio" style="font-size:14px;margin-top:8px;">Building resilient fintech & AI infrastructure across emerging markets. Always offline-ready.</p>
+          <div class="stats-strip">
+            <div><strong id="statPosts">3</strong> <span style="font-size:13px;color:var(--text-muted);">Briefings</span></div>
+            <div><strong>1,480</strong> <span style="font-size:13px;color:var(--text-muted);">Connections</span></div>
+            <div><strong id="statSaved">1</strong> <span style="font-size:13px;color:var(--text-muted);">Offline Saved</span></div>
+          </div>
+          <h4 style="font-size:14px;margin-bottom:10px;">Saved Offline Briefings</h4>
+          <div id="savedList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Right Contextual Rail -->
+  <aside class="right-rail">
+    <div class="widget-card">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="avatar-circle" style="background:linear-gradient(135deg,#3b82f6,#8b5cf6);">AV</div>
+        <div>
+          <div style="font-weight:700;font-size:14px;" id="sideProfName">Aarav Verma</div>
+          <div style="font-size:12px;color:var(--text-muted);">@aarav.vc</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="widget-card">
+      <div class="widget-title">
+        <span>Offline Commute Arcade</span>
+        <span class="tag-chip">Ready</span>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Zero-latency games cached locally for flights & subways.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="icon-pill" style="justify-content:space-between;" data-launch-game="snake"><span>🐍 Snake Pro</span><span>Play →</span></button>
+        <button class="icon-pill" style="justify-content:space-between;" data-launch-game="football"><span>⚽ Football Shootout</span><span>Play →</span></button>
+        <button class="icon-pill" style="justify-content:space-between;" data-launch-game="range"><span>🎯 Gun Range</span><span>Play →</span></button>
+      </div>
+    </div>
+
+    <div class="widget-card">
+      <div class="widget-title">
+        <span>Market Watch</span>
+        <span style="font-size:11px;color:var(--emerald);">LIVE</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+        <div style="display:flex;justify-content:space-between;"><span>NVDA</span><strong style="color:var(--emerald);">+3.42%</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>BTC / USD</span><strong style="color:var(--emerald);">+1.88%</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>NIFTY 50</span><strong style="color:var(--emerald);">+0.94%</strong></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Creation Studio Modal -->
+<div class="modal-backdrop" id="createModal">
+  <div class="studio-modal">
+    <div class="panel-header">
+      <span>Creation Studio</span>
+      <button id="closeStudioBtn" style="font-size:18px;">✕</button>
+    </div>
+    <div class="studio-grid">
+      <div>
+        <div class="seg-tabs" id="studioTabs">
+          <button class="seg-tab active" data-type="post">Post Briefing</button>
+          <button class="seg-tab" data-type="story">Story</button>
+          <button class="seg-tab" data-type="reel">Reel</button>
+        </div>
+
+        <div class="drop-zone" id="dropZone">
+          <div style="font-size:24px;margin-bottom:4px;">🖼️</div>
+          <div style="font-weight:700;font-size:14px;">Drop cover image or click to browse</div>
+          <div style="font-size:12px;color:var(--text-muted);">Supports PNG, JPG, WebP — or pick a studio backdrop below</div>
+          <input type="file" id="studioFileInput" accept="image/*" hidden />
+        </div>
+
+        <div class="swatch-row" id="swatchRow">
+          <button class="swatch-btn active" data-grad="linear-gradient(135deg,#1d4ed8,#0f172a)" style="background:linear-gradient(135deg,#1d4ed8,#0f172a);"></button>
+          <button class="swatch-btn" data-grad="linear-gradient(135deg,#059669,#064e3b)" style="background:linear-gradient(135deg,#059669,#064e3b);"></button>
+          <button class="swatch-btn" data-grad="linear-gradient(135deg,#7c3aed,#311042)" style="background:linear-gradient(135deg,#7c3aed,#311042);"></button>
+          <button class="swatch-btn" data-grad="linear-gradient(135deg,#e11d48,#4c0519)" style="background:linear-gradient(135deg,#e11d48,#4c0519);"></button>
+        </div>
+
+        <input class="studio-input" id="studioTitle" placeholder="Headline or Reel Hook..." />
+        <textarea class="studio-input" id="studioBody" rows="3" placeholder="Share your insight, deal update, or caption..."></textarea>
+        <input class="studio-input" id="studioTag" placeholder="Topic tag (e.g., AI, Markets, Strategy)" value="Strategy" />
+
+        <button class="create-cta" style="width:100%;" id="publishStudioBtn">Publish Now</button>
+      </div>
+
+      <div class="live-preview-box">
+        <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Live Preview</div>
+        <div>
+          <div style="font-weight:700;font-size:15px;" id="prevHeadline">Your Headline Appears Here</div>
+          <div class="preview-media-card" id="prevCard" style="background:linear-gradient(135deg,#1d4ed8,#0f172a);">
+            <span id="prevOverlayText">Vantage Executive Briefing</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);" id="prevCaption">Your commentary will appear cleanly formatted in the feed.</p>
+        </div>
+        <span class="tag-chip" style="align-self:flex-start;" id="prevTag">#Strategy</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Story Viewer Modal -->
+<div class="modal-backdrop" id="storyModal">
+  <div class="story-viewer-card" id="storyViewerCard">
+    <div class="story-progress-bars" id="storyBars"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;z-index:5;margin-top:10px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="avatar-circle" id="svAvatar" style="width:36px;height:36px;">EV</div>
+        <div>
+          <div style="font-weight:700;font-size:14px;" id="svAuthor">Elena Vance</div>
+          <div style="font-size:11px;opacity:0.8;" id="svTime">2h ago</div>
+        </div>
+      </div>
+      <button id="closeStoryBtn" style="color:#fff;font-size:20px;">✕</button>
+    </div>
+
+    <div class="story-tap-left" id="storyPrevTap"></div>
+    <div class="story-tap-right" id="storyNextTap"></div>
+
+    <div style="z-index:5;text-align:center;padding:20px;">
+      <h3 style="font-size:22px;text-shadow:0 2px 12px rgba(0,0,0,0.6);" id="svText">Closing Series B in Singapore!</h3>
+    </div>
+
+    <form id="storyReplyForm" style="display:flex;gap:8px;z-index:5;">
+      <input type="text" id="storyReplyInput" placeholder="Send direct reply..." style="flex:1;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.3);border-radius:999px;padding:10px 14px;color:#fff;outline:none;" />
+      <button type="submit" style="background:#fff;color:#000;font-weight:700;padding:0 16px;border-radius:999px;">Send</button>
+    </form>
+  </div>
+</div>
+
+<!-- Article Reader Modal -->
+<div class="modal-backdrop" id="articleModal">
+  <div class="studio-modal" style="max-width:600px;padding:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <span class="tag-chip" id="artCategory">MARKETS</span>
+      <button id="closeArticleBtn" style="font-size:18px;">✕</button>
+    </div>
+    <h2 id="artTitle" style="font-size:22px;margin-bottom:10px;"></h2>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;" id="artMeta"></div>
+    <div style="background:var(--surface-2);padding:12px 16px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <span style="font-size:13px;font-weight:600;">🎧 Executive Audio Summary (1:15)</span>
+      <button class="pill-btn active" id="toggleAudioBriefBtn">▶ Listen</button>
+    </div>
+    <p id="artContent" style="font-size:15px;line-height:1.7;"></p>
+  </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal-backdrop" id="profileModal">
+  <div class="studio-modal" style="max-width:440px;padding:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <strong>Edit Executive Profile</strong>
+      <button id="closeProfModal" style="font-size:18px;">✕</button>
+    </div>
+    <input class="studio-input" id="editNameInput" placeholder="Full Name" />
+    <input class="studio-input" id="editRoleInput" placeholder="Role & Organization" />
+    <textarea class="studio-input" id="editBioInput" rows="3" placeholder="Bio"></textarea>
+    <button class="create-cta" style="width:100%;" id="saveProfileBtn">Save Changes</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
